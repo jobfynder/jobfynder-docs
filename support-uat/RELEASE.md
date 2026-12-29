@@ -4,7 +4,19 @@
 
 **Ready for engineering review. Hold production activation.** Use private, text-only intake and named operators for manual transfers. Authenticated ClickConnector identity is excluded. The portal, external knowledge base, and intake have independent switches. Keep all disabled by default. No paid upgrade, new provider key, webhook or automated forwarding is needed.
 
-## Latest staging checks on 29 December 2026
+## Release review on 29 December 2026
+
+**Browser tenant switching passed.** An employer who owned A and belonged to B used the switch endpoint in a signed-in Chromium session for A to B to A. The access endpoint confirmed owner, member and owner. One idempotency key returned one personal receipt throughout. In the same browser after logout, the owner of B saw only B's receipt. Switching to A and reading A's access returned 403. A forged organization header did not expose the other receipt. Both reviewer queues and a cross-account claim returned 404. Both post-logout receipt checks returned 401. The app has no tenant picker. The test invoked the existing organization API from the browser and used the UI for authentication and logout.
+
+The hosted testing frontend tried four legacy chat script GETs, blocked by the test harness. Its zero-request check failed. The release frontend at 92a67fe ran locally against the scoped staging API. Its support dialog showed only the correct receipt after switching users, with zero provider requests. That run covers the fix for cookie-restricted logout. An earlier run cleared the UI but left bearer access alive. The updated logout sends the current session credentials through the existing endpoint. All 20 targeted frontend tests passed.
+
+**Backup escalation passed.** The staging timer checks every 15 minutes. It reports pending requests at 30 minutes and unclaimed requests at 60 minutes. Both notices use the same approved mailbox. AutoSend accepted a count of one for backup review. The owner confirmed inbox delivery and backup acknowledgement. An immediate repeat suppressed both notices. After removing the two disposable receipts, both checks returned clear. No separate staff access was granted. Gmail SMTP still rejected authentication.
+
+**Cleanup verified.** Zero active logins, sessions, memberships or test receipts remained for the two browser identities. The staging API returned to c30cdf7b with health 200 and intake 404. The staging frontend was never replaced for this test. Keep the timer active on UAT only.
+
+**Migration audit.** Of 141 history rows, five had rolled back. Of 136 completed rows, 123 matched current Git files byte for byte and 12 matched historical Git files. All 124 repository migrations were present by name. Eleven historical entries are additional and one current file has different bytes from the original. A fresh PostgreSQL 17 database applied all 124 checked-in migrations. A transaction on that database reproduced all 54 observed catalog entries from the recovered schema changes and rolled back. The ledger stayed at 124. One completed company migration has no verified source. The 54 schema comparisons below establish the observed structure. They cannot attest to historical data edits. Preserve the ledger and require either a checksum-matched original or approval of a new baseline before rollout.
+
+## Earlier staging checks on 29 December 2026
 
 These results supersede the earlier manual alert and tenant gaps. Keep the original staging API and frontend in place. The support timer operates independently.
 
@@ -69,12 +81,12 @@ Final frontend 038cc2a adds clearer consent, asynchronous availability, transfer
 | Spec | Result or boundary |
 | --- | --- |
 | A01–A03 | Five hosted roles, desktop and mobile widths, public help and account switching passed. Local active-plan evidence is in the [role matrix](README.md). Hosted paid touch emulation passed in the follow-up. Hardware remains unverified. |
-| A04–A06 | Personal access, role separation, redaction and replay passed. No organization or staffing object is accepted as authority. Service-level tenant isolation passed. Browser switching and add-on coverage remain open. |
-| A07–A08 | Private receipt persistence with providers disconnected, error and retry tests, keyboard focus, Escape and mobile layout passed. Timer delivery passed at provider level. Backup escalation and hardware remain open. |
+| A04–A06 | Personal access, role separation, redaction and replay passed. No organization or staffing object is accepted as authority. Service-level tenant isolation passed. Browser API switching passed in the final review. Add-on coverage remains open. |
+| A07–A08 | Private receipt persistence with providers disconnected, error and retry tests, keyboard focus, Escape and mobile layout passed. Backup delivery and acknowledgement passed. Physical hardware was outside the agreed emulation scope. |
 | A09–A11 | Manual private idea transfer passed. Native sign-in only. No SSO or webhook endpoint enabled. Live public voting, moderation and authenticated widget identity are outside this launch configuration. |
 | A12–A13 | Restricted queue separation and text-only intake passed. No file upload. Restricted staff follow-up requires a designated reviewer. |
 | A14–A17 | Surveys, Dittofeed, Hermes automation and automatic engineering publication excluded. Use the reviewed manual escalation template in operations. |
-| A18–A21 | Checked API bounds, quota, revoked access, rollback and no automatic provider traffic. Test the final production-equivalent CSP, CSRF, concurrent tabs and notification escalation before activation. |
+| A18–A21 | Checked API bounds, quota, revoked access, rollback and no automatic provider traffic. Test the final production-equivalent CSP, CSRF, concurrent tabs and staffed coverage before activation. |
 | A22–A23 | Lead and backup exercised via synthetic accounts. Human training and editorial review remain open. Counts above describe the test cohort only. No provider resolution or response metric is inferred. |
 
 ## Repeatable checks
