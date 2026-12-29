@@ -1,8 +1,8 @@
 # Customer support operations
 
-> [Latest staging and provider results](support-uat/hosted/PROVIDERS.md) supersede the earlier pending checks below. Both synthetic deliveries confirmed. Keep authenticated widget identity disabled.
+> [Current private intake release review](support-uat/RELEASE.md) supersedes prior pending checks. Both manual transfers passed. Authenticated ClickConnector identity stays disabled.
 
-**Release status — hold.** Require a named GTM lead, backup and restricted trust reviewer. Obtain staffed hours, retention approval, test identities and approval for any external transfer. No production changes have been made. [Configuration and provider evidence](CUSTOMER-EXPERIENCE-INTEGRATIONS.md).
+**Production activation is on hold.** The administrator is recorded in the private handover. Confirm a trained backup, independently designated trust reviewer, staffed hours, approved retention and permitted transfer channels. Admin status does not grant queue access. No production changes have been made. [Configuration and provider evidence](CUSTOMER-EXPERIENCE-INTEGRATIONS.md).
 
 ## Before pilot
 
@@ -42,18 +42,10 @@ Use /help-center to find each role page. For consultants, verify profile claimin
 
 [Authenticated role matrix, operator tests and release gaps](support-uat/README.md) supersede the earlier component-only screenshots. [Draft support articles](support-uat/HELP-ARTICLES.md) are for GTM review, not public release. Keep VITE_CLICKCONNECTOR_KB off until replacing the sample articles and verifying the public search results.
 
-### Open gates
+### Activation checklist
 
-1. Repeat on approved staging with production-equivalent rate limits, real mobile browsers, tenant membership, employer addons, concurrent tabs and the intended CSP and CSRF configuration. Confirm mailbox receipt with an authorized recipient.
-2. Confirm staffed hours and privacy policy. Review protected-queue procedures, transfer recovery and alert routing. Rehearse with the named primary and backup.
-3. Validate the ClickConnector widget only after verifying identity and session reset. Use an isolated provider destination to check transfer, signing, retry, timeouts and notifications. Verify ProductLift moderation and voting without publishing test content to the live portal.
-4. Keep P1 surveys, Dittofeed and Hermes disabled until approval. No signoff is implied by local results.
-
-
-## Remaining work estimates
-
-Planning ranges in engineering days, excluding vendor responses, approvals and editorial coverage. Re-estimate after UAT.
-
-* P0 first, 4–8 days plus external review. Validate contact and restricted reply paths, train staff, agree retention and deletion, test safe identity/reset and KB availability, verify alert routing and complete authenticated UAT. Keep manual delivery if contracts cannot be proven. Add 3–6 days for verified adapters if supported.
-* P1 after P0 validation, 5–8 days for invitation ledger, scale validation, sampling, expiration, skip, cooldown and one pilot event. Then 3–5 days for Dittofeed event minimization, preference checks, suppression and replay protection. Then 4–7 days for asynchronous Hermes duplicate suggestions and human-approved escalation.
-* P2, 2–4 days only if native reporting leaves gaps. Establish denominators and minimum segment sizes, then address missing views.
+1. Confirm coverage, backup and restricted reviewer in the private roster. Map approved users to environment-specific UUIDs only after verification. Do not add addresses or role names to operator lists.
+2. Use the internal help center, private intake and manual transfer. Keep the authenticated widget disconnected. No provider secret or signed identity is required by this configuration. Keep public ideas, external KB and surveys off until their separate reviews.
+3. Approve the [retention procedure](support-uat/RETENTION.md) and exceptions. Confirm restricted response channels and recovery mailbox ownership. Verify physical device and tenant behavior, approved hours, duty escalation, and provider notification settings in a production-equivalent rehearsal.
+4. During the first staffed shift, check ordinary and restricted queues separately at least every 15 minutes. Treat duplicate or delayed handoffs as reconciliation work. Preserve existing receipts during rollback. Review the six known synthetic staging receipts separately and exclude them from workload totals.
+5. Record the decision and rollback owner before enabling a pilot. Production deployment requires separate approval. Defer P1 activity and authenticated identity.

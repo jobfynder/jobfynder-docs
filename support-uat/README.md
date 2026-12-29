@@ -1,8 +1,8 @@
 # Authenticated support UAT • December 29, 2026
 
-> [Latest staging and provider results](hosted/PROVIDERS.md) supersede the earlier pending checks below. Both synthetic deliveries confirmed. Keep authenticated widget identity disabled.
+> [Current private intake release review](RELEASE.md) supersedes prior pending checks. Both manual transfers passed. Authenticated ClickConnector identity stays disabled.
 
-**Local functional UAT passed for all five roles. [Hosted private intake passed for all five roles](hosted/README.md). External delivery and owner acceptance remain open.**
+**Local functional UAT passed for all five roles. [Hosted private intake passed for all five roles](hosted/README.md). Manual transfers passed in the later fallback run. Operational signoff remains open.**
 
 The test used the running React Router app and NestJS AppModule with PostgreSQL 17 on loopback. Synthetic users signed in through the actual login screen. The browser verified the returned user ID against the fixture. Login, JWT guard, API response wrapper, support service and database were real. The local bootstrap disabled the unrelated AI provider. No third-party traffic was allowed from the automated test browser. Provider checks were performed separately in signed-in Chrome and with public HTTPS GET requests.
 

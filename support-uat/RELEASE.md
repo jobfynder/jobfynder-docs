@@ -1,0 +1,52 @@
+# Private support intake release review
+
+29 December 2026 · Decision for reviewers
+
+**Ready for engineering review. Hold production activation.** Use private, text-only intake and named operators for manual transfers. Authenticated ClickConnector identity is excluded. The portal, external knowledge base, and intake have independent switches. Keep all disabled by default. No paid upgrade, new provider key, webhook or automated forwarding is needed.
+
+## Dependency order
+
+1. [Discovery and contract #71](https://github.com/jobfynder/jobfynder-docs/pull/71).
+2. [Private intake #145](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/pull/145) and then [queue monitor #146](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/pull/146). Reconcile migration history before any new environment. Keep write access off while validating staffing.
+3. [Retention review #147](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/pull/147) follows #146. This separate operator command has no runtime hook. Its application switch must remain unset until approval.
+4. [Fallback interface #101](https://github.com/jobfynder-admin/jobFynder-FE-vite/pull/101) targets dev-duplicate. Enable the menu only after protected API, staffing and recovery checks. Review [handover #72](https://github.com/jobfynder/jobfynder-docs/pull/72) before pilot.
+5. Check the base of each stacked PR after its parent merges. Re-run tests after any rebase. Merging does not grant permission to deploy.
+
+## End-to-end rehearsal
+
+The staging run used testing.jobfynder.com and the UAT API. Cloudflare testing version 2a27d564 was based on frontend 2a8cced with a synthetic-only menu guard. Backend 8c011269 restricted new intake to five synthetic IDs and scoped the two reviewer lists to three additional test IDs. This run used the normal migrated public schema. Earlier isolated-schema results are historical. No tenant permissions, actual staff, real customer accounts or paid entitlements were changed.
+
+| Step | Evidence |
+| --- | --- |
+| Public help | Mobile-width login help, Consultant search, no personal history and a contact draft link passed. The initial cold browser runs timed out at login. Fresh sessions succeeded. |
+| Five roles | Consultant reported a bug, recruiter chose billing, bench sales submitted an idea, employer used trust, service provider used marketplace. Each saved a distinct receipt and reopened it at 390 pixels after desktop submission at 1366 pixels. The first consultant receipt was reused after correcting a test selector. The focus outline cleared the close button. |
+| Sign-out | Reused the browser across roles. Fresh subject, no earlier receipt visible, and no attempted chat or feedback-provider requests from the fallback UI. External browser requests were blocked during this sequence. Revoked API access returned 401. |
+| Access | Anonymous requests returned 401. Ordinary accounts had no operator rights. Attempts to read or claim across the trust boundary returned 404. Only the claimant could see the body. A forged sender and organization did not change ownership. |
+| Replay and redaction | Two concurrent requests with one key produced one additional bug receipt. An operator saw the redaction marker instead of the synthetic password. Invalid category and negative page returned 400. |
+| Ordinary transfer | A separate signed-out test harness sent a synthetic correlation marker to the isolated guest chat. The operator verified the exact marker in the test inbox before confirming the actual reference. No signed-in customer data went to the widget. This tests manual reconciliation, not customer replies or an automated API. |
+| Product review | A competing claim returned 409. The lead released the idea and a backup reclaimed it. A de-identified test item was created on the admin-only board. Anonymous access returned 403. The backup confirmed its actual reference. |
+| Transfer history | Both requesters saw Transferred and no provider reference. Each case had claim, release, claim and confirm events. Repeat confirmation and release returned 409. Trust was claimed and released only by the restricted reviewer. No escalation was invented. |
+| Rollback | Restored testing version 9be8ecfc and the original API build. Health returned 200 and the support route reverted to 404. Cleared the eight test passwords and verification flags. Six synthetic receipts and ten audit events survived. Two transfers, three pending ordinary items and one pending restricted item remained. Exclude these fixtures from service metrics and do not transfer them. |
+
+Final frontend 038cc2a adds clearer consent, asynchronous availability, transfer wording and email-draft handling after the hosted run. These changes passed local checks. A localhost-only SMTP sink received the synthetic subject and body using a replacement test recipient. No message went to an external mailbox. The UI opens the user's mail client. It does not deliver email itself.
+
+## Acceptance scope
+
+| Spec | Result or boundary |
+| --- | --- |
+| A01–A03 | Five hosted roles, desktop and mobile widths, public help and account switching passed. Local active-plan evidence is in the [role matrix](README.md). Hosted paid accounts, physical keyboards and real mobile devices remain unverified. |
+| A04–A06 | Personal access, role separation, redaction and replay passed. No organization or staffing object is accepted as authority. Production-equivalent tenant and addon coverage remains open. |
+| A07–A08 | Private receipt persistence with providers disconnected, error and retry tests, keyboard focus, Escape and mobile layout passed. Duty notification delivery and hardware coverage remain open. |
+| A09–A11 | Manual private idea transfer passed. Native sign-in only. No SSO or webhook endpoint enabled. Live public voting, moderation and authenticated widget identity are outside this launch configuration. |
+| A12–A13 | Restricted queue separation and text-only intake passed. No file upload. Restricted staff follow-up requires a designated reviewer. |
+| A14–A17 | Surveys, Dittofeed, Hermes automation and automatic engineering publication excluded. Use the reviewed manual escalation template in operations. |
+| A18–A21 | Checked API bounds, quota, revoked access, rollback and no automatic provider traffic. Test the final production-equivalent CSP, CSRF, concurrent tabs and notification escalation before activation. |
+| A22–A23 | Lead and backup exercised via synthetic accounts. Human training and editorial review remain open. Counts above describe the test cohort only. No provider resolution or response metric is inferred. |
+
+## Repeatable checks
+
+Use disposable fixtures. In the frontend run npx vitest run HelpHub consultantSupport contactDraft and npx tsc -p tsconfig.app.json --noEmit. Eighteen tests passed, including three existing consultant support tests. In the backend set SUPPORT_TEST_DATABASE_URL only to a disposable database with the support migration. Run npm test -- --runInBand src/user-settings/support.service.spec.ts and node --test scripts/support-retention.test.mjs. Five service tests and two separate retention tests passed against local PostgreSQL 17. Without the disposable URL the database tests skip.
+
+For manual UAT, repeat each table row in order. Require a new receipt before transfer, inspect both destination and local history for duplicates, and stop on an ambiguous result. Verify sender status in a separate signed-in session. Preserve counts, build IDs and sanitized evidence. Keep account mappings, test credentials, operator screenshots and provider references out of public repositories.
+
+[Operations](../CUSTOMER-SUPPORT-OPERATIONS.md) · [Retention review](RETENTION.md) · [Provider limitations](hosted/PROVIDERS.md)

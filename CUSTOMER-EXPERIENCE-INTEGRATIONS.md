@@ -1,6 +1,6 @@
 # Customer experience integrations
 
-> [Latest staging and provider results](support-uat/hosted/PROVIDERS.md) supersede the earlier pending checks below. Both synthetic deliveries confirmed. Keep authenticated widget identity disabled.
+> [Current private intake release review](support-uat/RELEASE.md) supersedes prior pending checks. Both manual transfers passed. Authenticated ClickConnector identity stays disabled.
 
 ## Audit and dependency order
 
@@ -57,6 +57,6 @@ Keep VITE_CLICKCONNECTOR_KB off until the existing hosted articles pass editoria
 | GET /api/support/intakes/queue?trust=false&done=false&page=0 | Separate allowlists. Oldest first. Includes action history. Text and sender only for the current claimant before completion. Use done=true for transferred items. |
 | POST /api/support/intakes/{id}/actions | claim, release or confirm in action. Confirm requires reference containing 1–90 letters, digits, underscores or hyphens. Atomic claim and audit. Unique reference per destination. Conflicts require reconciliation. |
 
-Queue rows begin in needs_review. No provider worker runs. Confirm changes delivery to delivered only. No provider resolution state, case mirroring or inferred closure. Jobfynder shows a local receipt once. No email, Hermes, Dittofeed or GitHub side effects. Do not collect raw diagnostic dumps. Redaction is best effort. Do not enable intake until retention, deletion, hold handling and restricted access are approved. Current code has no purge job.
+Queue rows begin in needs_review. No provider worker runs. Confirm changes delivery to delivered only. No provider resolution state, case mirroring or inferred closure. Jobfynder shows a local receipt once. No email, Hermes, Dittofeed or GitHub side effects. Do not collect raw diagnostic dumps. Redaction is best effort. Do not enable intake until retention, deletion, hold handling and restricted access are approved. No purge is scheduled. [Manual retention review](support-uat/RETENTION.md) uses a separate operator command with no default policy.
 
 Test with a disposable PostgreSQL database only. Apply the additive migration, set SUPPORT_TEST_DATABASE_URL to that database, then run npm test -- --runInBand src/user-settings/support.service.spec.ts. Without the test URL the database suite skips. In the frontend run npx vitest run HelpHub privateHeader and npx tsc -p tsconfig.app.json --noEmit. See [handover](CUSTOMER-SUPPORT-OPERATIONS.md) for remaining gates.
