@@ -4,7 +4,17 @@
 
 **Ready for engineering review. Hold production activation.** Use private, text-only intake and named operators for manual transfers. Authenticated ClickConnector identity is excluded. The portal, external knowledge base, and intake have independent switches. Keep all disabled by default. No paid upgrade, new provider key, webhook or automated forwarding is needed.
 
-## Hosted follow-up on 29 December 2026
+## Latest staging checks on 29 December 2026
+
+These results supersede the earlier manual alert and tenant gaps. Keep the original staging API and frontend in place. The support timer operates independently.
+
+- **Tenant isolation passed at the service layer.** Two employer organizations (PRO and NONE), their owners and one recruiter used the same idempotency key. Only the authenticated sender determined receipt ownership. Forged organization and sender fields had no effect. After moving the recruiter between organizations, each account still saw its own receipt. All 12 attempts to list ordinary or restricted queues and six claim attempts were denied. Rollback left no synthetic organizations, users or receipts. This exercised the hosted database and service, with synthetic principals supplied directly. Browser membership switching and billing add-ons were outside this run.
+- **Unattended alert accepted.** At 18:49 UTC the timer sent a count of four aged fixtures through AutoSend. The next invocation suppressed the duplicate. Applying the fixed fixture boundary returned clear. The timer is enabled every 15 minutes with a 30-minute age threshold. The earlier two email drills had confirmed inbox delivery. This scheduled check has provider acceptance only. Primary SMTP returned 535. Keep fallback enabled until a credential owner resolves authentication. Verify duty acknowledgement and backup escalation separately.
+- **Schema comparison passed.** Live table definitions, review constraints and indexes agreed with the post-migration snapshot. Replaying the recovered changes on the earlier company table matched 54 catalog entries, including 36 company columns, 11 review columns, four indexes including the primary key and three constraints. An existing synthetic row retained the expected defaults. The disposable replay rolled back. The historical ledger has one completed step. Preserve the original checksum. Exact source and any historical data edits remain unverified. A fresh environment still requires reviewed migration history reconciliation.
+- **Verification passed.** Backend build, five service tests against disposable PostgreSQL, two retention tests and two notification tests. Run the [staging operations procedures](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/pull/148) for configuration, failure recovery and rollback. Production remains on hold.
+
+
+## Earlier hosted follow-up on 29 December 2026
 
 **Hold production activation.** These checks supersede the earlier paid-account and inbox gaps. The first rehearsal below covers operator transfers. This second run covers requester behavior on the updated consent flow.
 
@@ -32,8 +42,9 @@ Restored testing version 9be8ecfc and original API (health 200, intake 404). Dis
 1. [Discovery and contract #71](https://github.com/jobfynder/jobfynder-docs/pull/71).
 2. [Private intake #145](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/pull/145) and then [queue monitor #146](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/pull/146). Reconcile migration history before any new environment. Keep write access off while validating staffing.
 3. [Retention review #147](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/pull/147) follows #146. This separate operator command has no runtime hook. Its application switch must remain unset until approval.
-4. [Fallback interface #101](https://github.com/jobfynder-admin/jobFynder-FE-vite/pull/101) targets dev-duplicate. Enable the menu only after protected API, staffing and recovery checks. Review [handover #72](https://github.com/jobfynder/jobfynder-docs/pull/72) before pilot.
-5. Check the base of each stacked PR after its parent merges. Re-run tests after any rebase. Merging does not grant permission to deploy.
+4. [Staging operations #148](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/pull/148) follows #147. Keep the timer confined to UAT.
+5. [Fallback interface #101](https://github.com/jobfynder-admin/jobFynder-FE-vite/pull/101) targets dev-duplicate. Enable the menu only after protected API, staffing and recovery checks. Review [handover #72](https://github.com/jobfynder/jobfynder-docs/pull/72) before pilot.
+6. Check the base of each stacked PR after its parent merges. Re-run tests after any rebase. Merging does not grant permission to deploy.
 
 ## End-to-end rehearsal
 
@@ -58,8 +69,8 @@ Final frontend 038cc2a adds clearer consent, asynchronous availability, transfer
 | Spec | Result or boundary |
 | --- | --- |
 | A01–A03 | Five hosted roles, desktop and mobile widths, public help and account switching passed. Local active-plan evidence is in the [role matrix](README.md). Hosted paid touch emulation passed in the follow-up. Hardware remains unverified. |
-| A04–A06 | Personal access, role separation, redaction and replay passed. No organization or staffing object is accepted as authority. Production-equivalent tenant and addon coverage remains open. |
-| A07–A08 | Private receipt persistence with providers disconnected, error and retry tests, keyboard focus, Escape and mobile layout passed. Operator-triggered delivery passed. Unattended escalation and hardware remain open. |
+| A04–A06 | Personal access, role separation, redaction and replay passed. No organization or staffing object is accepted as authority. Service-level tenant isolation passed. Browser switching and add-on coverage remain open. |
+| A07–A08 | Private receipt persistence with providers disconnected, error and retry tests, keyboard focus, Escape and mobile layout passed. Timer delivery passed at provider level. Backup escalation and hardware remain open. |
 | A09–A11 | Manual private idea transfer passed. Native sign-in only. No SSO or webhook endpoint enabled. Live public voting, moderation and authenticated widget identity are outside this launch configuration. |
 | A12–A13 | Restricted queue separation and text-only intake passed. No file upload. Restricted staff follow-up requires a designated reviewer. |
 | A14–A17 | Surveys, Dittofeed, Hermes automation and automatic engineering publication excluded. Use the reviewed manual escalation template in operations. |
