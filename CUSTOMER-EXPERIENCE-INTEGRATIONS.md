@@ -26,7 +26,7 @@ Review this register first, then API and migration, then account menu and portal
 | ProductLift API and webhooks | Verified controls | API & webhooks offers scoped credentials and board event selection. No webhook endpoints configured. No credentials created or copied. Quotas, authorization and signature validation untested. [Developer documentation](https://www.productlift.dev/developers/). |
 | Dittofeed | Unknown deployed version | src/notifications/dittofeed-dispatch.service.ts exists. No outbound events or duplicate acknowledgments. |
 
-Account review was read-only. No vendor secrets, SDK or new subscriptions required. GTM controls channel membership. Engineering owns server secrets. Privacy owner must approve deletion, holds and provider data handling before activation. Proposed 90 days after closure is unapproved and cannot be inferred from delivery.
+Account review was read-only. No vendor secrets, SDK or new subscriptions required. GTM controls channel membership. Engineering owns server secrets. Ordinary intake text has an approved 90-day interval from independently verified closure. Follow the [controlled review procedure](support-uat/RETENTION.md) for holds and exceptions. Separate provider copies, backup policy and deletion authorizations remain outside this rule.
 
 The active frontend still mounted a retired chat script in src/root.tsx. Disconnect it and its logout hook, preserve historical code pending owner review. Avoid copying any legacy identity configuration.
 

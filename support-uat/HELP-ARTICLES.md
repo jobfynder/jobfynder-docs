@@ -4,7 +4,7 @@ Editorial review pending. Replace the sample consultant and bench-sales articles
 
 ## Get help signing in
 
-On the sign-in screen, choose **Forgot Password?** to start password recovery. If you cannot complete recovery, choose **Need help signing in?** and then **Contact the team by email**. Enter your name, a reachable email address and a brief description. **Open Email Draft** prepares a message. Review it in your mail app and choose Send. If no mail app opens, copy the address shown on the contact page into your email service. Never email passwords, verification codes or proof of identity.
+On the sign-in screen, choose **Forgot Password?** to start password recovery. If you cannot complete recovery, choose **Need help signing in?** and then **Contact the team by email**. Check that the page says **Sign-in help**. Enter your name, a reachable email address and a brief description. **Open Email Draft** prepares a message. Review it in your mail app and choose Send. If no mail app opens, copy the address shown on the contact page into your email service. Never email passwords, verification codes or proof of identity.
 
 ## Find a missing application as a Consultant
 

@@ -1,6 +1,6 @@
 # Private intake retention runbook
 
-The proposed rehearsal interval is **90 days from independently verified closure**. This is a starting point for owner and privacy review. There is no automatic purge, no active production policy and no attachment storage. A transferred receipt only proves a handoff. It cannot establish closure.
+The owner approved **90 days from independently verified closure** for ordinary support request text. The rule covers the subject, description and optional area. It excludes restricted cases, active holds and unresolved or reopened reports. Reconfirm closure after a reopening and restart the interval from the new closure. This approval does not authorize any deletion run or production deployment. No automatic purge or attachment storage is enabled. A transferred receipt only proves a handoff. It cannot establish closure.
 
 ## Decide before processing
 
@@ -10,7 +10,7 @@ The proposed rehearsal interval is **90 days from independently verified closure
 
 ## Rehearse and preview
 
-From the backend checkout containing #147, configure DATABASE_URL in the operator environment. Set SUPPORT_RETENTION_DAYS to an explicitly approved whole number. Use 90 only on the disposable rehearsal database unless separately approved. Do not set SUPPORT_RETENTION_APPROVED for preview.
+From the backend checkout containing #147 and #148, configure DATABASE_URL in the operator environment. Set SUPPORT_RETENTION_DAYS=90. The CLI in the final backend stack rejects every other interval, including shorter windows. Use the version from #148 or later that includes the approved interval check. Do not set SUPPORT_RETENTION_APPROVED for preview.
 
 Supply one reviewed JSON object through standard input. Use canonical UTC timestamps including milliseconds. The illustration contains synthetic values. Replace the dates with the actual provider closure time and the current attestation time. Do not commit a completed review.
 

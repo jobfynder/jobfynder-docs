@@ -4,6 +4,20 @@
 
 **Ready for engineering review. Hold production activation.** Use private, text-only intake and named operators for manual transfers. Authenticated ClickConnector identity is excluded. The portal, external knowledge base, and intake have independent switches. Keep all disabled by default. No paid upgrade, new provider key, webhook or automated forwarding is needed.
 
+## Recovery, staffing and policy sign-off
+
+The owner approved the lead and restricted reviewer in the private handover. Coverage runs Monday through Friday, 8 AM to 8 PM Eastern local time (America/New_York). The shared inbox escalation was acknowledged. The backup remains unnamed and has no implied access. Keep ordinary and restricted access lists separate. No permissions changed.
+
+**Retention approved.** Ordinary intake text is eligible for manual review 90 days after independent closure. Exclude restricted reports, holds, active cases and reopened reports. Use [the runbook](RETENTION.md). The completed backend stack rejects other intervals. The approval flag remains off. Disposable tests exercised preview, exclusions, repeatability and rollback. There is no automated deletion.
+
+**Recovery delivered.** Backend 6a039c6 routes password reset mail through the existing delivery service. SMTP failed previously. Keep AutoSend enabled. The staging harness sent the sign-in draft and a test-labelled reset template with an unusable placeholder to the single approved mailbox. The owner confirmed both in the inbox. No user reset occurred. Real codes remain addressed to the registered account owner. Provider response text is omitted from failure logs.
+
+**Frontend policy.** Frontend 04a4f9b protects server-rendered /login, /sign-in, /forgot-password, /help-center and /contact documents with per-response script nonces, private no-store caching and restrictions on framing, forms, objects and base URLs. Sign-in help links to /contact?topic=sign-in. The general contact route keeps its previous address. The policy applies on full document loads. SPA navigation inherits the initial document policy.
+
+**Browser checks.** The local release build and the Cloudflare PR preview (version 6397674c) each passed seven Chromium visits including a repeat login. Each response returned 200, a distinct nonce and private no-store. The intended forms loaded, the help link selected the recovery draft, and the browser blocked a deliberately unapproved inline script on every visit. Third-party traffic was blocked in the harness. No external analytics functionality was tested. Do not enable external chat identity or assume the policy covers unrelated application entry points.
+
+**Release tests.** 45 frontend tests, 23 backend service and guard tests and five operator script tests passed. Type checking and the release frontend build passed. Repeat the earlier commands with supportCsp added to the Vitest selection and src/mail/mail.service.spec.ts added to the Jest selection.
+
 ## Final UAT baseline and release checks
 
 **Engineering checks passed for private intake. Keep production disabled.** These results supersede earlier rehearsal notes. The scope is the existing staging database and the fallback without authenticated third-party chat.
@@ -13,7 +27,7 @@
 | Migration history | Backend aec2471 pins the reviewed history and schema fingerprints. The read-only check matched the complete UAT ledger and 54 company schema entries. The local 124-migration replay matched after applying the reconstructed changes in a transaction. It rolled back. The checker correctly rejected the unmodified replay without the company change. No shared schema or ledger writes. |
 | Historical exception | One original SQL file remains unavailable. Its checksum stays intact. The accepted UAT snapshot cannot verify historical data edits. A new installation must account for the four columns and review table before claiming parity. Review any changed fingerprint independently. Never substitute the rehearsal for a Prisma migration. |
 | Concurrent tabs | Frontend 2cfa204 discards a draft and disables the stale support menu when another tab signs out or changes user. Two Chromium runs with the actual menu, synthetic accounts and a local test API each recorded two reads, no stale writes and no account crossover. |
-| Browser policy | The isolated menu passed a policy limiting scripts and connections to the same origin. The UAT API preflight returned 204 with the exact testing origin, credentials enabled and a CSP header. The hosted login page did not return a CSP header in the HEAD check. Verify the final frontend response policy separately before enabling external integrations. |
+| Browser policy | The isolated menu passed a policy limiting scripts and connections to the same origin. The UAT API preflight returned 204 with the exact testing origin, credentials enabled and a CSP header. The original testing frontend lacked a CSP header. The corrected PR preview passed the browser checks above. |
 | Write protection | Both intake and operator actions require JSON and a trusted browser origin or a bearer credential for clients without an origin. The normal JWT guard remains required. A loopback Nest HTTP harness with a synthetic principal and stub service accepted two valid requests and rejected ten requests with untrusted or missing origins or simple form content types. |
 | Queue and delivery | Staging holds nine pending fixtures, two confirmed transfers and ten audit events. The fixed fixture cutoff excludes these older records. Both timer stages returned clear. AutoSend remains enabled as fallback. No new mail was sent in this check. A transfer provides no evidence of resolution. |
 | Automated checks | 23 support, contact and session tests, 15 employer access and API tests, 11 service and request guard tests, five retention and alert tests. Frontend type checking passed. |
@@ -21,8 +35,8 @@
 ### Release decision
 
 1. Review the seven draft PRs in the order below. Use the baseline commands in [backend operations](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/tree/aec2471/scripts/support-uat). A new migration requires a new comparison.
-2. Before taking live reports, approve the coverage schedule, identify the restricted reviewer, confirm the public recovery reply path and approve retention and legal holds. Backup mailbox delivery and acknowledgement have already been tested.
-3. Check the deployment's browser policy and any separately enabled add-ons. Keep provider identity, automatic forwarding, external knowledge base and publication disabled. No production authorization is implied.
+2. Use the approved schedule, private roster and 90-day retention procedure. Confirm individual permissions before enabling intake. The shared inbox backup has acknowledged the drill. No backup is authorized for restricted access by default.
+3. Repeat preview checks after any rebase or deployment. Check separately enabled add-ons. Keep provider identity, automatic forwarding, external knowledge base and publication disabled. No production authorization is implied.
 
 ## Earlier browser review on 29 December 2026
 
@@ -73,7 +87,7 @@ Restored testing version 9be8ecfc and original API (health 200, intake 404). Dis
 
 1. [Discovery and contract #71](https://github.com/jobfynder/jobfynder-docs/pull/71).
 2. [Private intake #145](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/pull/145) and then [queue monitor #146](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/pull/146). Reconcile migration history before any new environment. Keep write access off while validating staffing.
-3. [Retention review #147](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/pull/147) follows #146. This separate operator command has no runtime hook. Its application switch must remain unset until approval.
+3. [Retention review #147](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/pull/147) follows #146. This separate operator command has no runtime hook. Use the 90-day interval guard from #148 before any review. Leave the application switch unset except for an explicitly authorized run.
 4. [Staging operations #148](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/pull/148) follows #147. Keep the timer confined to UAT.
 5. [Fallback interface #101](https://github.com/jobfynder-admin/jobFynder-FE-vite/pull/101) targets dev-duplicate. Enable the menu only after protected API, staffing and recovery checks. Review [handover #72](https://github.com/jobfynder/jobfynder-docs/pull/72) before pilot.
 6. Check the base of each stacked PR after its parent merges. Re-run tests after any rebase. Merging does not grant permission to deploy.
@@ -106,7 +120,7 @@ Final frontend 038cc2a adds clearer consent, asynchronous availability, transfer
 | A09–A11 | Manual private idea transfer passed. Native sign-in only. No SSO or webhook endpoint enabled. Live public voting, moderation and authenticated widget identity are outside this launch configuration. |
 | A12–A13 | Restricted queue separation and text-only intake passed. No file upload. Restricted staff follow-up requires a designated reviewer. |
 | A14–A17 | Surveys, Dittofeed, Hermes automation and automatic engineering publication excluded. Use the reviewed manual escalation template in operations. |
-| A18–A21 | Checked API bounds, quota, revoked access, rollback and no automatic provider traffic. Cross-tab and request guard tests passed. Verify final frontend policy and staffed coverage before activation. |
+| A18–A21 | Checked API bounds, quota, revoked access, rollback and no automatic provider traffic. Cross-tab and request guard tests passed. The recovery document policy passed on the PR preview. Coverage is recorded in operations. |
 | A22–A23 | Lead and backup exercised via synthetic accounts. Human training and editorial review remain open. Counts above describe the test cohort only. No provider resolution or response metric is inferred. |
 
 ## Repeatable checks
