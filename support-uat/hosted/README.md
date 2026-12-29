@@ -1,5 +1,7 @@
 # Hosted private support smoke test · 29 December 2026, 13:01 UTC
 
+> [Latest staging and provider results](PROVIDERS.md) supersede the earlier pending checks below. Both synthetic deliveries confirmed. Keep authenticated widget identity disabled.
+
 Automated Chrome used one browser session on testing.jobfynder.com with uat.jobfynder.com. Only those origins were allowed for web requests. Five new synthetic accounts signed in through the UI. Each login returned HTTP 200 and the expected user ID and role. Each started with empty history. Each POST returned 201 and a distinct receipt. History returned 200 and showed the same receipt after reopening at mobile width without horizontal overflow. After closing an unsaved draft and logging out, each subsequent user saw a blank subject and none of the preceding receipt IDs. All five logouts returned to login. A database count confirmed one needs_review entry per row.
 
 | Role | Category | 1366 × 900 | 390 × 900 |

@@ -1,5 +1,7 @@
 # Customer experience integrations
 
+> [Latest staging and provider results](support-uat/hosted/PROVIDERS.md) supersede the earlier pending checks below. Both synthetic deliveries confirmed. Keep authenticated widget identity disabled.
+
 ## Audit and dependency order
 
 Reviewed remote bases and open PR inventory on 29 December 2026. No launch date confirmed.

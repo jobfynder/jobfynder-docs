@@ -1,5 +1,7 @@
 # Customer support operations
 
+> [Latest staging and provider results](support-uat/hosted/PROVIDERS.md) supersede the earlier pending checks below. Both synthetic deliveries confirmed. Keep authenticated widget identity disabled.
+
 **Release status — hold.** Require a named GTM lead, backup and restricted trust reviewer. Obtain staffed hours, retention approval, test identities and approval for any external transfer. No production changes have been made. [Configuration and provider evidence](CUSTOMER-EXPERIENCE-INTEGRATIONS.md).
 
 ## Before pilot
