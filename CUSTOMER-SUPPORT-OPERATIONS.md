@@ -36,27 +36,17 @@ Weekly review the five most frequent issues and ideas, overdue cases, duplicate 
 
 Use /help-center to find each role page. For consultants, verify profile claiming and applications. For bench sales, verify bench assignment and submission tracking. For recruiters, verify Job Board and Pulse. For employers, distinguish team permissions from optional addons. For service providers, verify marketplace and lead visibility. Add approved UAT screenshots and check sign-in recovery, verification, billing and privacy across roles. These are review tasks, not published KB articles.
 
-## Acceptance evidence · 29 December 2026
+## Acceptance evidence · December 29
 
-Isolated local runs with synthetic data. These are component screenshots with mocked API responses, not signed-in UAT or proof of provider delivery. Browser requests outside localhost were blocked.
+[Authenticated role matrix, operator tests and release gaps](support-uat/README.md) supersede the earlier component-only screenshots. [Draft support articles](support-uat/HELP-ARTICLES.md) are for GTM review, not public release. Keep VITE_CLICKCONNECTOR_KB off until replacing the sample articles and verifying the public search results.
 
-| Check | Result and scope |
-|---|---|
-| A01, A08, A18 | 12 Vitest tests across HelpHub, HelpHubMenu and privateHeader passed. The jsdom role tests stub menu layout. A separate Chrome harness opened the actual account menu and dialog with synthetic consultant, bench_sales, recruiter, employer and service_provider users. A demo submission displayed a receipt. At 390 and 1366 pixels the dialog client and scroll widths matched at 390 and 510 respectively. No full app, plan, real device or Messenger signoff. |
-| A03–A07, A12–A13, A20 | Five Jest tests passed with PostgreSQL 17 and the additive migration, including parallel replay, exclusive claims, user filtering, restricted access, redaction, quota, count-only scheduled warnings and read preservation after disabling writes. Component tests cover key reuse after network failure, draft remount, Escape and operator confirmation. No full session, CSRF or live provider tests. |
-| A09–A11, A16, A19, A21 | Native ProductLift link tested without identity. No SSO, webhook, attachment, AI or notification sender enabled. No claim of verified external delivery, provider outage recovery, provider logout or security signoff. |
-| Tooling | Backend build typecheck and changed-file lint passed. [Backend CI](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/actions/runs/52465442647) passed. FE application typecheck passed. Targeted lint returned zero errors and four route export warnings. Local FE used existing workspace dependencies. Frontend Workers check passed for PR 101. |
+### Open gates
 
-[Mobile screenshot](support-390.png) · [Desktop screenshot](support-1366.png)
+1. Repeat on approved staging with production-equivalent rate limits, real mobile browsers, tenant membership, employer addons, concurrent tabs and the intended CSP and CSRF configuration. Confirm mailbox receipt with an authorized recipient.
+2. Confirm staffed hours and privacy policy. Review protected-queue procedures, transfer recovery and alert routing. Rehearse with the named primary and backup.
+3. Validate the ClickConnector widget only after verifying identity and session reset. Use an isolated provider destination to check transfer, signing, retry, timeouts and notifications. Verify ProductLift moderation and voting without publishing test content to the live portal.
+4. Keep P1 surveys, Dittofeed and Hermes disabled until approval. No signoff is implied by local results.
 
-### Outstanding UAT protocol
-
-Record environment, build SHA, tester, synthetic role, expected and actual outcome, timestamp and redacted evidence for each run. Stop on any privacy failure.
-
-1. A01–A04, A08 and A18–A20. Check free and paid users on real mobile and desktop. Sign out A with a draft and a receipt, sign in B, test Back, refresh, another tab and tampered identifiers. Verify focus return, empty states, pagination, CSRF, CSP, safe logs and secret-free frontend. Verify no private data on public pages. Test public recovery through an approved mailbox.
-2. A05–A13 and A21. Disable provider access and submit twice concurrently. Expect one receipt and no automatic outbound action. Claim with two operators, reconcile an interrupted handoff, confirm only once, check provider isolation, and verify no duplicate messages. Test trust escalation and private suggestion moderation without publishing.
-3. A16–A17 and A22. Keep Hermes off. Rehearse sanitized issue approval and train primary and backup with approved KB content. Require GTM acceptance before release.
-4. A14–A15 and A23 remain deferred. Retest any enabled webhook with invalid, duplicate and reordered deliveries before activation.
 
 ## Remaining work estimates
 

@@ -41,18 +41,19 @@ SUPPORT_TRUST_IDS=
 # Frontend build only
 VITE_SUPPORT_HUB=false
 VITE_PRODUCTLIFT=false
+VITE_CLICKCONNECTOR_KB=false
 ```
 
 Set SUPPORT_ALERT_MINUTES to an approved age in minutes (1–43200) to check pending rows every 15 minutes, including during a write pause. Zero disables the check. Route count-only warnings through existing logging and deduplicate across replicas. Use comma-separated internal user UUIDs in each server list. Confirm membership with the support lead and security owner independently. Never supply these lists to Vite. Run npm run prisma:generate and npm run prisma:migrate:deploy against the approved environment after backup. Inspect migration 20261229090000_support_intake first. It adds SupportIntake, SupportAction, indexes and one foreign key between the new tables. No customer data backfill. Set SUPPORT_INTAKE=true only after staffing. Rebuild FE for flag changes.
 
-Existing JWT guard and response envelope apply to all paths relative to the current API base. No new public POST, cross-origin permission, scripts or webhook.
+Keep VITE_CLICKCONNECTOR_KB off until the existing hosted articles pass editorial review. The link is fixed to the verified HTTPS origin with no referrer. VITE_SERVER_URL is the API origin. Include /api exactly once in each client path. Existing JWT guard and response envelope apply. No new public POST, cross-origin permission, scripts or webhook.
 
 | Operation | Inputs and result |
 |---|---|
-| POST /support/intakes | UUIDv4 key, category from IntakeDto, subject 1–100, description 1–3000, optional allowlisted area only with consent. Never submit user, organization, URL, file, headers or related object. Account and role come from the guard. Sender, category and key identify a replay. Ten new submissions per rolling 24 hours including trust. |
-| GET /support/intakes?page=0 | Own items, operator and trust flags. Twenty per page. Receipt contains id, category, created, updated and delivery. No text or provider history. |
-| GET /support/intakes/queue?trust=false&done=false&page=0 | Separate allowlists. Oldest first. Includes action history. Text and sender only for the current claimant before completion. Use done=true for transferred items. |
-| POST /support/intakes/{id}/actions | claim, release or confirm in action. Confirm requires reference containing 1–90 letters, digits, underscores or hyphens. Atomic claim and audit. Unique reference per destination. Conflicts require reconciliation. |
+| POST /api/support/intakes | UUIDv4 key, category from IntakeDto, subject 1–100, description 1–3000, optional allowlisted area only with consent. Never submit user, organization, URL, file, headers or related object. Account and role come from the guard. Sender, category and key identify a replay. Ten new submissions per rolling 24 hours including trust. |
+| GET /api/support/intakes?page=0 | Own items, operator and trust flags. Twenty per page. Receipt contains id, category, created, updated and delivery. No text or provider history. |
+| GET /api/support/intakes/queue?trust=false&done=false&page=0 | Separate allowlists. Oldest first. Includes action history. Text and sender only for the current claimant before completion. Use done=true for transferred items. |
+| POST /api/support/intakes/{id}/actions | claim, release or confirm in action. Confirm requires reference containing 1–90 letters, digits, underscores or hyphens. Atomic claim and audit. Unique reference per destination. Conflicts require reconciliation. |
 
 Queue rows begin in needs_review. No provider worker runs. Confirm changes delivery to delivered only. No provider resolution state, case mirroring or inferred closure. Jobfynder shows a local receipt once. No email, Hermes, Dittofeed or GitHub side effects. Do not collect raw diagnostic dumps. Redaction is best effort. Do not enable intake until retention, deletion, hold handling and restricted access are approved. Current code has no purge job.
 
