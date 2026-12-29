@@ -4,7 +4,27 @@
 
 **Ready for engineering review. Hold production activation.** Use private, text-only intake and named operators for manual transfers. Authenticated ClickConnector identity is excluded. The portal, external knowledge base, and intake have independent switches. Keep all disabled by default. No paid upgrade, new provider key, webhook or automated forwarding is needed.
 
-## Release review on 29 December 2026
+## Final UAT baseline and release checks
+
+**Engineering checks passed for private intake. Keep production disabled.** These results supersede earlier rehearsal notes. The scope is the existing staging database and the fallback without authenticated third-party chat.
+
+| Check | Result and scope |
+|---|---|
+| Migration history | Backend aec2471 pins the reviewed history and schema fingerprints. The read-only check matched the complete UAT ledger and 54 company schema entries. The local 124-migration replay matched after applying the reconstructed changes in a transaction. It rolled back. The checker correctly rejected the unmodified replay without the company change. No shared schema or ledger writes. |
+| Historical exception | One original SQL file remains unavailable. Its checksum stays intact. The accepted UAT snapshot cannot verify historical data edits. A new installation must account for the four columns and review table before claiming parity. Review any changed fingerprint independently. Never substitute the rehearsal for a Prisma migration. |
+| Concurrent tabs | Frontend 2cfa204 discards a draft and disables the stale support menu when another tab signs out or changes user. Two Chromium runs with the actual menu, synthetic accounts and a local test API each recorded two reads, no stale writes and no account crossover. |
+| Browser policy | The isolated menu passed a policy limiting scripts and connections to the same origin. The UAT API preflight returned 204 with the exact testing origin, credentials enabled and a CSP header. The hosted login page did not return a CSP header in the HEAD check. Verify the final frontend response policy separately before enabling external integrations. |
+| Write protection | Both intake and operator actions require JSON and a trusted browser origin or a bearer credential for clients without an origin. The normal JWT guard remains required. A loopback Nest HTTP harness with a synthetic principal and stub service accepted two valid requests and rejected ten requests with untrusted or missing origins or simple form content types. |
+| Queue and delivery | Staging holds nine pending fixtures, two confirmed transfers and ten audit events. The fixed fixture cutoff excludes these older records. Both timer stages returned clear. AutoSend remains enabled as fallback. No new mail was sent in this check. A transfer provides no evidence of resolution. |
+| Automated checks | 23 support, contact and session tests, 15 employer access and API tests, 11 service and request guard tests, five retention and alert tests. Frontend type checking passed. |
+
+### Release decision
+
+1. Review the seven draft PRs in the order below. Use the baseline commands in [backend operations](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/tree/aec2471/scripts/support-uat). A new migration requires a new comparison.
+2. Before taking live reports, approve the coverage schedule, identify the restricted reviewer, confirm the public recovery reply path and approve retention and legal holds. Backup mailbox delivery and acknowledgement have already been tested.
+3. Check the deployment's browser policy and any separately enabled add-ons. Keep provider identity, automatic forwarding, external knowledge base and publication disabled. No production authorization is implied.
+
+## Earlier browser review on 29 December 2026
 
 **Browser tenant switching passed.** An employer who owned A and belonged to B used the switch endpoint in a signed-in Chromium session for A to B to A. The access endpoint confirmed owner, member and owner. One idempotency key returned one personal receipt throughout. In the same browser after logout, the owner of B saw only B's receipt. Switching to A and reading A's access returned 403. A forged organization header did not expose the other receipt. Both reviewer queues and a cross-account claim returned 404. Both post-logout receipt checks returned 401. The app has no tenant picker. The test invoked the existing organization API from the browser and used the UI for authentication and logout.
 
@@ -86,12 +106,12 @@ Final frontend 038cc2a adds clearer consent, asynchronous availability, transfer
 | A09–A11 | Manual private idea transfer passed. Native sign-in only. No SSO or webhook endpoint enabled. Live public voting, moderation and authenticated widget identity are outside this launch configuration. |
 | A12–A13 | Restricted queue separation and text-only intake passed. No file upload. Restricted staff follow-up requires a designated reviewer. |
 | A14–A17 | Surveys, Dittofeed, Hermes automation and automatic engineering publication excluded. Use the reviewed manual escalation template in operations. |
-| A18–A21 | Checked API bounds, quota, revoked access, rollback and no automatic provider traffic. Test the final production-equivalent CSP, CSRF, concurrent tabs and staffed coverage before activation. |
+| A18–A21 | Checked API bounds, quota, revoked access, rollback and no automatic provider traffic. Cross-tab and request guard tests passed. Verify final frontend policy and staffed coverage before activation. |
 | A22–A23 | Lead and backup exercised via synthetic accounts. Human training and editorial review remain open. Counts above describe the test cohort only. No provider resolution or response metric is inferred. |
 
 ## Repeatable checks
 
-Use disposable fixtures. In the frontend run npx vitest run HelpHub consultantSupport contactDraft and npx tsc -p tsconfig.app.json --noEmit. Eighteen tests passed, including three existing consultant support tests. In the backend set SUPPORT_TEST_DATABASE_URL only to a disposable database with the support migration. Run npm test -- --runInBand src/user-settings/support.service.spec.ts and node --test scripts/support-retention.test.mjs. Five service tests and two separate retention tests passed against local PostgreSQL 17. Without the disposable URL the database tests skip.
+Use disposable fixtures. In the frontend run npx vitest run HelpHub consultantSupport contactDraft logoutSession employerAccess employerApi employer-overview and npx tsc -p tsconfig.app.json --noEmit. Thirty-eight frontend tests passed. In the backend set SUPPORT_TEST_DATABASE_URL only to a disposable database with the support migration. Run npm test -- --runInBand src/user-settings/support.service.spec.ts src/user-settings/support-write.guard.spec.ts and node --test scripts/support-retention.test.mjs scripts/support-uat-alert.test.cjs. Eleven service and guard tests and five separate retention and alert tests passed. Build the backend before running the alert tests. Without the disposable URL the database tests skip.
 
 For manual UAT, repeat each table row in order. Require a new receipt before transfer, inspect both destination and local history for duplicates, and stop on an ambiguous result. Verify sender status in a separate signed-in session. Preserve counts, build IDs and sanitized evidence. Keep account mappings, test credentials, operator screenshots and provider references out of public repositories.
 
