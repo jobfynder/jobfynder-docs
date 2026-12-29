@@ -30,11 +30,12 @@ The active frontend still mounted a retired chat script in src/root.tsx. Disconn
 
 ## P0 contract and configuration
 
-Apply backend [145](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/pull/145) before frontend [101](https://github.com/jobfynder-admin/jobFynder-FE-vite/pull/101). Keep dev, isolated UAT and production separate. For each environment use a different database and operator identities. Start with these values.
+Apply backend [145](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/pull/145) before [monitor 146](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/pull/146) and frontend [101](https://github.com/jobfynder-admin/jobFynder-FE-vite/pull/101). Keep dev, isolated UAT and production separate. For each environment use a different database and operator identities. Start with these values.
 
 ```dotenv
 # API only
 SUPPORT_INTAKE=false
+SUPPORT_ALERT_MINUTES=0
 SUPPORT_OPERATOR_IDS=
 SUPPORT_TRUST_IDS=
 # Frontend build only
@@ -42,7 +43,7 @@ VITE_SUPPORT_HUB=false
 VITE_PRODUCTLIFT=false
 ```
 
-Use comma-separated internal user UUIDs in each server list. Confirm membership with the support lead and security owner independently. Never supply these lists to Vite. Run npm run prisma:generate and npm run prisma:migrate:deploy against the approved environment after backup. Inspect migration 20261229090000_support_intake first. It adds SupportIntake, SupportAction, indexes and one foreign key between the new tables. No customer data backfill. Set SUPPORT_INTAKE=true only after staffing. Rebuild FE for flag changes.
+Set SUPPORT_ALERT_MINUTES to an approved age in minutes (1–43200) to check pending rows every 15 minutes, including during a write pause. Zero disables the check. Route count-only warnings through existing logging and deduplicate across replicas. Use comma-separated internal user UUIDs in each server list. Confirm membership with the support lead and security owner independently. Never supply these lists to Vite. Run npm run prisma:generate and npm run prisma:migrate:deploy against the approved environment after backup. Inspect migration 20261229090000_support_intake first. It adds SupportIntake, SupportAction, indexes and one foreign key between the new tables. No customer data backfill. Set SUPPORT_INTAKE=true only after staffing. Rebuild FE for flag changes.
 
 Existing JWT guard and response envelope apply to all paths relative to the current API base. No new public POST, cross-origin permission, scripts or webhook.
 
