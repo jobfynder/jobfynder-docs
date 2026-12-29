@@ -4,6 +4,29 @@
 
 **Ready for engineering review. Hold production activation.** Use private, text-only intake and named operators for manual transfers. Authenticated ClickConnector identity is excluded. The portal, external knowledge base, and intake have independent switches. Keep all disabled by default. No paid upgrade, new provider key, webhook or automated forwarding is needed.
 
+## Hosted follow-up on 29 December 2026
+
+**Hold production activation.** These checks supersede the earlier paid-account and inbox gaps. The first rehearsal below covers operator transfers. This second run covers requester behavior on the updated consent flow.
+
+| Synthetic role | Active plan | Touch submission and reopen | Desktop receipt | Logged-out access |
+|---|---|---|---|---|
+| Consultant | consultant_plus | Pass | Pass | 401 |
+| Recruiter | pro | Pass | Pass | 401 |
+| Bench sales | pro | Pass | Pass | 401 |
+| Employer | agency | Pass | Pass | 401 |
+| Service provider | pro | Pass | Pass | 401 |
+
+On testing.jobfynder.com the scoped build 8958eae used frontend 038cc2a with backend 148a01d restricted to test users. For each fresh account check the billing summary against the seeded subscription ID, ACTIVE status and paid entitlement source. Use non-billed UAT fixtures only. No checkout, organizational add-ons or payment processing were exercised.
+
+Sign in with Chromium touch emulation at 390 by 844, open help, consent and submit once (201). Reopen at 360 by 800 and check receipt ownership, draft clearing and horizontal fit. Repeat retrieval separately at 1366 by 900. After OAuth logout (201), retry receipt access with the prior token (401). Across completed runs five senders produced exactly five receipts and no provider requests. Keep authenticated chat identity disabled. Physical hardware remains outside the emulated test.
+
+The 30-minute queue check emitted SUPPORT_QUEUE_AGED for four earlier pending fixtures. An operator-run harness relayed the count and a separate synthetic recovery message through the existing mail service. SMTP failed and AutoSend accepted both. The recipient confirmed both in the approved admin inbox. The public contact draft, reply handling, primary SMTP and unattended escalation remain unverified. Before activation assign a duty owner, route the count-only warning, verify acknowledgement and exercise backup escalation.
+
+Restored testing version 9be8ecfc and original API (health 200, intake 404). Disabled all five test logins and plans. Cleanup revoked one residual session from an interrupted run and confirmed zero active sessions for this cohort. Exclude the five additional synthetic receipts from metrics and transfers.
+
+**Migration hold.** Repository history, 147 PR heads, local and staging SQL and available backups did not yield the recorded company migration source. Snapshot comparison recovered four added company columns and the reviews table with constraints and indexes. A local PostgreSQL 17 transaction reproduced those structures with stub parent tables and rolled back. This cannot establish historical data changes or exact source. Preserve the ledger. Require a checksum-matching original or a separately reviewed baseline reconciliation before rollout.
+
+
 ## Dependency order
 
 1. [Discovery and contract #71](https://github.com/jobfynder/jobfynder-docs/pull/71).
@@ -28,15 +51,15 @@ The staging run used testing.jobfynder.com and the UAT API. Cloudflare testing v
 | Transfer history | Both requesters saw Transferred and no provider reference. Each case had claim, release, claim and confirm events. Repeat confirmation and release returned 409. Trust was claimed and released only by the restricted reviewer. No escalation was invented. |
 | Rollback | Restored testing version 9be8ecfc and the original API build. Health returned 200 and the support route reverted to 404. Cleared the eight test passwords and verification flags. Six synthetic receipts and ten audit events survived. Two transfers, three pending ordinary items and one pending restricted item remained. Exclude these fixtures from service metrics and do not transfer them. |
 
-Final frontend 038cc2a adds clearer consent, asynchronous availability, transfer wording and email-draft handling after the hosted run. These changes passed local checks. A localhost-only SMTP sink received the synthetic subject and body using a replacement test recipient. No message went to an external mailbox. The UI opens the user's mail client. It does not deliver email itself.
+Final frontend 038cc2a adds clearer consent, asynchronous availability, transfer wording and email-draft handling after the hosted run. These changes passed local checks. A localhost-only SMTP sink received the synthetic subject and body using a replacement test recipient. That initial local check used no external mailbox. The UI opens the user's mail client. It does not deliver email itself.
 
 ## Acceptance scope
 
 | Spec | Result or boundary |
 | --- | --- |
-| A01–A03 | Five hosted roles, desktop and mobile widths, public help and account switching passed. Local active-plan evidence is in the [role matrix](README.md). Hosted paid accounts, physical keyboards and real mobile devices remain unverified. |
+| A01–A03 | Five hosted roles, desktop and mobile widths, public help and account switching passed. Local active-plan evidence is in the [role matrix](README.md). Hosted paid touch emulation passed in the follow-up. Hardware remains unverified. |
 | A04–A06 | Personal access, role separation, redaction and replay passed. No organization or staffing object is accepted as authority. Production-equivalent tenant and addon coverage remains open. |
-| A07–A08 | Private receipt persistence with providers disconnected, error and retry tests, keyboard focus, Escape and mobile layout passed. Duty notification delivery and hardware coverage remain open. |
+| A07–A08 | Private receipt persistence with providers disconnected, error and retry tests, keyboard focus, Escape and mobile layout passed. Operator-triggered delivery passed. Unattended escalation and hardware remain open. |
 | A09–A11 | Manual private idea transfer passed. Native sign-in only. No SSO or webhook endpoint enabled. Live public voting, moderation and authenticated widget identity are outside this launch configuration. |
 | A12–A13 | Restricted queue separation and text-only intake passed. No file upload. Restricted staff follow-up requires a designated reviewer. |
 | A14–A17 | Surveys, Dittofeed, Hermes automation and automatic engineering publication excluded. Use the reviewed manual escalation template in operations. |

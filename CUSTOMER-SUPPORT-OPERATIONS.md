@@ -7,7 +7,7 @@
 ## Before pilot
 
 1. Check current AppSumo capacity before inviting anyone. Use named accounts with least privilege and MFA where available. Start with lead, associate and backup. Remove departing staff from both server lists and provider access after reconciling assignments. Never share credentials.
-2. Confirm ownership of the Jobfynder workspace, inbox restrictions, test channel, help articles and mailbox routing. No provisioned support mailbox is assumed. The public /help-center and legacy /live-chat-support route to guides. /contact opens a leadership email draft. Test with an approved recipient before promising assistance. No staffed hours are approved.
+2. Confirm ownership of the Jobfynder workspace, inbox restrictions, test channel, help articles and mailbox routing. No provisioned support mailbox is assumed. The public /help-center and legacy /live-chat-support route to guides. /contact opens a leadership email draft. The [hosted drill](support-uat/RELEASE.md) confirmed admin inbox delivery via fallback. Verify the public destination and a reply before promising assistance. No staffed hours are approved.
 3. Use synthetic identities. Test the additive migration with flags off. Populate both operator lists. Enable private intake, then build the hub in UAT. Enable ProductLift links independently after confirming portal visibility. The links point at the live board. Do not submit test posts there.
 4. Have the lead and backup each process a synthetic report. Verify ordinary staff cannot see restricted records. Check that users see only their own receipts. Pilot internally, then with an approved small group. Require explicit approval for production.
 
