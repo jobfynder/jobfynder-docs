@@ -2,6 +2,8 @@
 
 > [Current private intake release review](support-uat/RELEASE.md) supersedes prior pending checks. Both manual transfers passed. Authenticated ClickConnector identity stays disabled.
 
+If a submission times out, check My Requests first. Retry unchanged to reuse the same submission key. Editing after an uncertain failure creates a new key and may result in a second receipt.
+
 **Production activation is on hold.** The approved primary and restricted reviewer are recorded in the private handover. Coverage is Monday through Friday from 8 AM to 8 PM in America/New_York, including daylight saving changes. The shared mailbox backup acknowledged the escalation drill. Keep the two queue permissions separate. Admin status does not grant queue access. No production changes have been made. [Configuration and provider evidence](CUSTOMER-EXPERIENCE-INTEGRATIONS.md).
 
 ## Before pilot

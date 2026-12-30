@@ -1,10 +1,19 @@
 # Private support intake release review
 
-29 December 2026 · Decision for reviewers
+30 December 2026 UTC · Decision for reviewers
 
 **Ready for engineering review. Hold production activation.** Use private, text-only intake and named operators for manual transfers. Authenticated ClickConnector identity is excluded. The portal, external knowledge base, and intake have independent switches. Keep all disabled by default. No paid upgrade, new provider key, webhook or automated forwarding is needed.
 
-## Recovery, staffing and policy sign-off
+## Engineering review on 30 December 2026 UTC
+
+Review docs #71, backend #145 → #146 → #147 → #148, frontend #101, then docs #72. This evidence supersedes the earlier snapshots below.
+
+- Frontend c19b0b71 passed 49 targeted tests and type checking. Support and feedback drafts use the approved shared mailbox. General contact keeps its existing destination. An unchanged retry reuses its submission key. Editing after an uncertain failure starts a separate submission.
+- Cloudflare preview 4bb568e6 passed nine Chromium visits including /live-chat-support and /submit-feedback. Each document loaded with a distinct nonce and blocked an unauthorized inline script. Third-party traffic was isolated. The earlier five-role hosted runs predate these frontend changes.
+- Backend service and script checks passed (23 Jest and five Node tests). The final backend update 2fb4ea06 changes the baseline scripts and instructions only. The read-only UAT check matched 148 rows and 54 schema entries. Five rows were rolled back. Of 143 completed entries, 130 matched the combined Git tree and 12 matched historical files byte for byte. The original company migration remains unavailable.
+- A disposable PostgreSQL 17 replay applied all 131 migrations from the combined tree including seven additions from 76c619f8. The reconstructed schema matched inside a transaction. After rollback the verifier rejected the incomplete schema. No shared history was rewritten. Require separate production baseline approval or the verified original before activation. Keep AutoSend active while primary SMTP is blocked.
+
+## 29 December snapshot of recovery, staffing and policy sign-off
 
 The owner approved the lead and restricted reviewer in the private handover. Coverage runs Monday through Friday, 8 AM to 8 PM Eastern local time (America/New_York). The shared inbox escalation was acknowledged. The backup remains unnamed and has no implied access. Keep ordinary and restricted access lists separate. No permissions changed.
 
@@ -18,7 +27,7 @@ The owner approved the lead and restricted reviewer in the private handover. Cov
 
 **Release tests.** 45 frontend tests, 23 backend service and guard tests and five operator script tests passed. Type checking and the release frontend build passed. Repeat the earlier commands with supportCsp added to the Vitest selection and src/mail/mail.service.spec.ts added to the Jest selection.
 
-## Final UAT baseline and release checks
+## 29 December UAT baseline and release checks
 
 **Engineering checks passed for private intake. Keep production disabled.** These results supersede earlier rehearsal notes. The scope is the existing staging database and the fallback without authenticated third-party chat.
 
@@ -34,7 +43,7 @@ The owner approved the lead and restricted reviewer in the private handover. Cov
 
 ### Release decision
 
-1. Review the seven draft PRs in the order below. Use the baseline commands in [backend operations](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/tree/aec2471/scripts/support-uat). A new migration requires a new comparison.
+1. Review the seven PRs in the order below. Use the baseline commands in [backend operations](https://github.com/jobfynder-admin/jobFynder-BE-nestJS/tree/2fb4ea06/scripts/support-uat). A new migration requires a new comparison.
 2. Use the approved schedule, private roster and 90-day retention procedure. Confirm individual permissions before enabling intake. The shared inbox backup has acknowledged the drill. No backup is authorized for restricted access by default.
 3. Repeat preview checks after any rebase or deployment. Check separately enabled add-ons. Keep provider identity, automatic forwarding, external knowledge base and publication disabled. No production authorization is implied.
 
